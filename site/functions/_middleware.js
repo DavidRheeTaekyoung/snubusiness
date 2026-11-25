@@ -5,6 +5,8 @@ import { liveSession, isOpen } from './_auth.js';
 // 동문(alumni, 제한 오픈으로 가입)은 홈페이지만 — 작업대(/admin)와 내부 API 는 막는다.
 const GUEST_PATHS = { event2027: ['/admin/event2027', '/api/event2027'] };
 const ALUMNI_API = ['/api/me', '/api/logout', '/api/poll'];
+// 동문이 읽어도 되는 자료 파일 — 홈페이지가 쓰는 것만. 나머지 /data·/content 는 위원 작업 자료(회의·점검·조사)라 막는다
+const ALUMNI_DATA = ['/data/companies.json', '/data/events.json', '/data/i18n.json', '/data/notices.json', '/data/officers.json', '/data/committee.json'];
 const GUEST_COMMON = ['/api/me', '/api/logout', '/poll', '/api/poll', '/assets/', '/data/committee.json', '/favicon'];
 
 export async function onRequest({ request, env, next }) {
@@ -22,6 +24,7 @@ export async function onRequest({ request, env, next }) {
     return Response.redirect(url.origin + (home ? home[0] + '/' : '/enter/'), 302);
   }
   if (sess && sess.role === 'alumni') {
+    if (path.startsWith('/data/') || path.startsWith('/content/')) return ALUMNI_DATA.includes(path) ? next() : new Response('Not found', { status: 404 });
     if (!path.startsWith('/admin') && !path.startsWith('/api/')) return next();
     if (ALUMNI_API.some(p => path === p || path.startsWith(p + '/'))) return next();
     if (path.startsWith('/api/')) return new Response(JSON.stringify({ error: '동문 계정으로는 이용할 수 없는 기능입니다' }), { status: 403, headers: { 'content-type': 'application/json' } });

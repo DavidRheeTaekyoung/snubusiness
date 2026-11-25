@@ -27,9 +27,9 @@ export async function onRequestPost({ request, env }) {
   const { hash, salt } = await hashPassword(password);
   const role = name === '이태경' ? 'owner' : (guest ? 'guest' : 'member');
   const perms = (((roster.perms || {})[name]) || ((roster.guests || {})[name]) || []).join(',');
-  await db.prepare("INSERT INTO accounts (email, name, pass_hash, salt, role, perms, last_login) VALUES (?,?,?,?,?,?, strftime('%Y-%m-%dT%H:%M:%fZ','now'))").bind(email, name, hash, salt, role, perms).run();
-  const s = await issueSession(env, email, name, role);
-  return json({ ok: true, name, email, role }, 201, { 'set-cookie': cookieHeader(s.value, s.exp) });
+  // 명단(committee.json)은 공개 파일이라 이름만 맞으면 누구나 위원 권한을 얻을 수 있었다 — 위원·게스트 가입은 승인 대기로 받고 이태경 위원이 관리 화면에서 승인한다 (2026-11-25)
+  await db.prepare("INSERT INTO accounts (email, name, pass_hash, salt, role, perms, status) VALUES (?,?,?,?,?,?, 'pending')").bind(email, name, hash, salt, role, perms).run();
+  return json({ ok: true, status: 'pending', message: '가입 신청을 받았습니다. 이태경 위원이 확인한 뒤 승인되면 로그인할 수 있습니다.' }, 202);
 }
 
 async function alumni(request, db, env, b, name, email, password) {
