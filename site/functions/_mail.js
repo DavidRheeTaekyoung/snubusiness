@@ -4,7 +4,7 @@ export function mailReady(env) { return !!env.RESEND_API_KEY; }
 
 export async function sendMail(env, { to, subject, html, text }) {
   if (!mailReady(env)) return { ok: false, reason: 'not_configured' };
-  const from = env.MAIL_FROM || '서울대학교 경영대학 총동문회 <noreply@snubusiness.com>';
+  const from = env.MAIL_FROM || '서울대학교 경영대학 총동창회 <noreply@snubusiness.com>';
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',

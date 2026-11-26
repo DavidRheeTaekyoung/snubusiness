@@ -10,8 +10,8 @@
   "committees": [
     { "name": "장학위원회", "name_en": "Scholarship Committee", "desc": "장학생 선발, 장학기금 운용", "desc_en": "Scholar selection, fund management" },
     { "name": "행사위원회", "name_en": "Events Committee", "desc": "정기총회, 홈커밍데이, 친목행사 기획", "desc_en": "General Assembly, Homecoming, social events" },
-    { "name": "홍보·출판위원회", "name_en": "Communications Committee", "desc": "동문회보, 홈페이지, SNS", "desc_en": "Newsletter, website, social media" },
-    { "name": "회원·조직위원회", "name_en": "Membership Committee", "desc": "기별·직장별 동문회 조직, 회원 관리", "desc_en": "Class and workplace chapters, membership records" },
+    { "name": "홍보·출판위원회", "name_en": "Communications Committee", "desc": "동창회보, 홈페이지, SNS", "desc_en": "Newsletter, website, social media" },
+    { "name": "회원·조직위원회", "name_en": "Membership Committee", "desc": "기별·직장별 동창회 조직, 회원 관리", "desc_en": "Class and workplace chapters, membership records" },
     { "name": "재정위원회", "name_en": "Finance Committee", "desc": "예산, 결산, 회비, 기부금", "desc_en": "Budget, accounts, dues, donations" }
   ]
 }

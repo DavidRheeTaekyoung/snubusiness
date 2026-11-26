@@ -82,7 +82,7 @@ async function aiParse(env, b) {
   const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   content.push({ type: 'text', text: (text ? `[문장]\n${text}\n\n` : '') + `위 문장과 파일(영수증·이체확인증·거래내역)에 적힌 거래를 전부 추출해 transactions 로 답하세요. 오늘은 ${today} (KST). 연도가 없으면 올해로, 두 달 넘게 미래면 작년으로. 한 파일에 여러 거래가 있으면 각각. 영수증은 보통 지출(expense), 기부·회비·참가비·이자 입금은 수입(income). 금액은 원 단위 정수. 항목 이름은 가능한 한 다음 중에서 고르세요: ${(hints.categories || []).slice(0, 60).join(', ') || '(없음)'}. 행사 이름은 다음 중에서: ${(hints.events || []).slice(0, 20).join(', ') || '(없음)'}. 확실하지 않은 칸은 빈 문자열로 두고 confidence 를 낮추세요.` });
   const payload = { model: AI_MODEL, max_tokens: 8000, output_config: { effort: 'low', format: { type: 'json_schema', schema: AI_SCHEMA } }, fallbacks: 'default',
-    system: '당신은 비영리 동문회의 회계 보조입니다. 영수증·이체확인증·은행 거래내역·자유 문장에서 거래(날짜·수입/지출·항목·내용·금액·거래처·결제수단·행사)를 추출해 JSON 으로만 답합니다. 추측한 값은 confidence 를 낮춥니다.',
+    system: '당신은 비영리 동창회의 회계 보조입니다. 영수증·이체확인증·은행 거래내역·자유 문장에서 거래(날짜·수입/지출·항목·내용·금액·거래처·결제수단·행사)를 추출해 JSON 으로만 답합니다. 추측한 값은 confidence 를 낮춥니다.',
     messages: [{ role: 'user', content }] };
   const call = async (p, beta) => fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2026-10-21', ...(beta ? { 'anthropic-beta': beta } : {}) }, body: JSON.stringify(p) });
   let r, j; try {

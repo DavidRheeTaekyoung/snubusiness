@@ -26,11 +26,11 @@ erDiagram
 
 ## 2. P1 데이터 (파일 기반, `/public/data/`)
 
-### 2.1 `notices.json` — 소식 (공지·동문회 소식·경조사·언론)
+### 2.1 `notices.json` — 소식 (공지·동창회 소식·경조사·언론)
 | 필드 | 타입 | 필수 | 설명 |
 |---|---|---|---|
 | id | int | ✔ | 고유 번호 |
-| type | enum | ✔ | `notice` 공지 · `news` 동문회 소식 · `family` 경조사 · `press` 언론 |
+| type | enum | ✔ | `notice` 공지 · `news` 동창회 소식 · `family` 경조사 · `press` 언론 |
 | cat | string | ✔ | 화면 표기용 분류 (공지/안내/모집/소식/경조/언론) |
 | title | string | ✔ | 제목 |
 | date | date | ✔ | 게시일 |

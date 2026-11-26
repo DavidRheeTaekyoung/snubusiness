@@ -70,7 +70,7 @@ export async function onRequestPost({ request, env }) {
   const link = await makeResetLink(db, new URL(request.url).origin, email);
   const r = await sendMail(env, {
     to: email,
-    subject: '[서울대 경영대 총동문회] 비밀번호 재설정',
+    subject: '[서울대 경영대 총동창회] 비밀번호 재설정',
     text: `${a.name} 위원님, 아래 링크에서 새 비밀번호를 설정해 주세요 (1시간 유효).\n${link}\n\n본인이 요청하지 않았다면 이 메일은 무시하셔도 됩니다.`,
     html: layout({ title: '비밀번호 재설정', body: `<p><b>${a.name}</b> 위원님, 아래 버튼을 눌러 새 비밀번호를 설정해 주세요. 링크는 <b>1시간</b> 동안 유효합니다.</p>
       <p style="margin:24px 0"><a href="${link}" style="display:inline-block;background:#5C1424;color:#F7F4EE;text-decoration:none;padding:14px 26px;font-weight:600;letter-spacing:.04em">새 비밀번호 설정하기</a></p>

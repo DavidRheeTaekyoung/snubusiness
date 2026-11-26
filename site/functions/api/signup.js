@@ -54,7 +54,7 @@ async function alumni(request, db, env, b, name, email, password) {
   const stmts = [db.prepare(`INSERT INTO accounts (email, name, pass_hash, salt, role, status, cohort, phone, consent_at, note, last_login) VALUES (?,?,?,?, 'alumni', ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'), ?, ${ok ? "strftime('%Y-%m-%dT%H:%M:%fZ','now')" : 'NULL'})`).bind(email, name, hash, salt, ok ? 'active' : 'pending', ok && inv.cohort ? inv.cohort : cohort, phone, note)];
   if (inv) stmts.push(db.prepare("UPDATE invites SET email = ?, joined_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?").bind(email, inv.id));
   await db.batch(stmts);
-  if (!ok) return json({ ok: true, status: 'pending', message: '가입 신청을 받았습니다. 동문회에서 확인한 뒤 승인되면 이 이메일과 비밀번호로 로그인할 수 있습니다.' }, 202);
+  if (!ok) return json({ ok: true, status: 'pending', message: '가입 신청을 받았습니다. 동창회에서 확인한 뒤 승인되면 이 이메일과 비밀번호로 로그인할 수 있습니다.' }, 202);
   const s = await issueSession(env, email, name, 'alumni');
   return json({ ok: true, status: 'active', name, email, role: 'alumni' }, 201, { 'set-cookie': cookieHeader(s.value, s.exp) });
 }

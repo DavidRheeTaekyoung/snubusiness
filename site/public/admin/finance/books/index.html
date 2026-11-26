@@ -276,8 +276,8 @@
     q('#map-sum').textContent = `${rows.length}건 중 기타로 분류 ${unk}건`;
 
     // 결산서
-    q('#m-org').value = B.meta.org || '서울대학교 경영대학 총동문회'; q('#m-preparer').value = B.meta.preparer || ''; q('#m-auditor').value = B.meta.auditor || ''; q('#m-cuts').value = B.meta.fy_cuts || ''; q('#m-notes').value = B.meta.notes || DEFAULT_NOTES;
-    const org = esc(B.meta.org || '서울대학교 경영대학 총동문회');
+    q('#m-org').value = B.meta.org || '서울대학교 경영대학 총동창회'; q('#m-preparer').value = B.meta.preparer || ''; q('#m-auditor').value = B.meta.auditor || ''; q('#m-cuts').value = B.meta.fy_cuts || ''; q('#m-notes').value = B.meta.notes || DEFAULT_NOTES;
+    const org = esc(B.meta.org || '서울대학교 경영대학 총동창회');
     q('#report').innerHTML = `<div class="page"><div class="cover"><div class="en">Annual Financial Statements</div><h1>${org}<br>${year} 회계연도 결산서</h1><div class="p">회계기간 ${pl}</div></div>
       <h2>1. 재무상태표</h2><div class="unit">${R.P.e.replace(/-/g, '.')} 현재 · (단위: 원)</div><table class="fs">${bsHtml}</table>
       <h2>2. 운영성과표</h2><div class="unit">${pl} · (단위: 원)</div><table class="fs">${isHtml}</table></div>
@@ -294,7 +294,7 @@
   const kdate = d => { const [y, m, x] = d.split('-').map(Number); return `${y}년 ${m}월 ${x}일`; };
   const donorOf = e => (e.counterparty || String(e.item || '').replace(/\s*-\s*기부.*$/, '')).trim() || '(이름 없음)';
   function renderWr(R) {
-    const P = R.P, rows = L.filter(e => !e.planned && P.has(e.date, e.no, true)), org = esc(B.meta.org || '서울대학교 경영대학 총동문회');
+    const P = R.P, rows = L.filter(e => !e.planned && P.has(e.date, e.no, true)), org = esc(B.meta.org || '서울대학교 경영대학 총동창회');
     const group = (type, G, rest) => { const out = G.map(g => [g[0], 0]); out.push([rest, 0]); for (const e of rows) { if (e.type !== type) continue; const i = G.findIndex(g => g[1].test(e.category || '')); out[i < 0 ? G.length : i][1] += e.amount; } return out.filter(x => x[1]); };
     const inc = group('income', WR_IN, '기타수입'), out = group('expense', WR_OUT, '기타잡비'), ti = inc.reduce((a, x) => a + x[1], 0), to = out.reduce((a, x) => a + x[1], 0);
     const cash = k => ['101', '102', '103'].reduce((a, c) => a + (k === 'open' ? (R.acc[c] || { open: 0 }).open : R.bal(c)), 0), open = cash('open'), close = cash('close');

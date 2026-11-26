@@ -2,19 +2,19 @@
 (function () {
   document.documentElement.classList.add("js");
   const NAV = [
-    { label: '동문회 소개', href: '/about/', sub: [
+    { label: '동창회 소개', href: '/about/', sub: [
       ['회장 인사말', '/about/#greeting'], ['연혁', '/about/#history'], ['회칙', '/about/#bylaws'],
       ['임원 · 조직', '/about/#officers'], ['사무국 안내', '/about/#office'] ] },
     { label: '소식', href: '/news/', sub: [
-      ['공지사항', '/news/#notice'], ['동문회 소식', '/news/#news'], ['동문 경조사', '/news/#family'], ['언론 속 동문', '/news/#press'] ] },
+      ['공지사항', '/news/#notice'], ['동창회 소식', '/news/#news'], ['동문 경조사', '/news/#family'], ['언론 속 동문', '/news/#press'] ] },
     { label: '행사', href: '/events/', sub: [
       ['행사 일정', '/events/#calendar'], ['정기총회 · 신년하례회', '/events/#assembly'], ['홈커밍데이', '/events/#homecoming'], ['산행 · 골프 · 바둑', '/events/#clubs'] ] },
     { label: '동문', href: '/members/', sub: [
-      ['동문 찾기', '/members/#directory'], ['기별 동문회', '/members/#classes'], ['동문 기업', '/members/#companies'], ['동문 이야기', '/members/#stories'], ['멘토링', '/members/#mentoring'] ] },
+      ['동문 찾기', '/members/#directory'], ['기별 동창회', '/members/#classes'], ['동문 기업', '/members/#companies'], ['동문 이야기', '/members/#stories'], ['멘토링', '/members/#mentoring'] ] },
     { label: '장학 · 기부', href: '/giving/', sub: [
-      ['장학사업', '/giving/#scholarship'], ['동문회비 납부', '/giving/#dues'], ['기부 안내', '/giving/#donate'], ['기부자 예우', '/giving/#honor'] ] },
+      ['장학사업', '/giving/#scholarship'], ['동창회비 납부', '/giving/#dues'], ['기부 안내', '/giving/#donate'], ['기부자 예우', '/giving/#honor'] ] },
     { label: '자료실', href: '/media/', sub: [
-      ['동문회보', '/media/#newsletter'], ['행사 갤러리', '/media/#gallery'], ['동문 명부', '/media/#directory'], ['서식 다운로드', '/media/#forms'] ] },
+      ['동창회보', '/media/#newsletter'], ['행사 갤러리', '/media/#gallery'], ['동문 명부', '/media/#directory'], ['서식 다운로드', '/media/#forms'] ] },
   ];
 
   const SEAL = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,9 +31,9 @@
   const isActive = (href) => href !== '/' && PATH.startsWith(href);
 
   function brand(light) {
-    return `<a class="brand" href="/" aria-label="서울대학교 경영대학 총동문회 홈">
+    return `<a class="brand" href="/" aria-label="서울대학교 경영대학 총동창회 홈">
       <span class="seal" style="color:${light ? '#DCC392' : '#5C1424'}">${SEAL}</span>
-      <span class="name"><span class="ko">서울대학교 경영대학 총동문회</span><span class="en">SNU Business School Alumni</span></span>
+      <span class="name"><span class="ko">서울대학교 경영대학 총동창회</span><span class="en">SNU Business School Alumni</span></span>
     </a>`;
   }
 
@@ -52,7 +52,7 @@
       ${brand(false)}
       <nav aria-label="주 메뉴"><ul class="nav">${items}</ul></nav>
       <div class="header-actions">
-        <a class="btn gold sm" href="/giving/#dues">동문회비 납부</a>
+        <a class="btn gold sm" href="/giving/#dues">동창회비 납부</a>
         <a class="btn ghost sm wb-link" href="/admin/">작업대</a>
         <button class="lang-toggle mobile" data-lang-toggle aria-label="Language"><span class="on">${L==='ko'?'EN':'KO'}</span></button>
         <button class="icon-btn burger" aria-label="메뉴 열기" data-open-nav><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
@@ -72,8 +72,8 @@
         <div>${brand(true)}
           <p style="margin-top:22px;max-width:360px;line-height:1.8">서울대학교 경영대학 동문의 우의를 다지고 모교의 발전에 기여합니다.<br>08826 서울특별시 관악구 관악로 1 서울대학교 경영대학<br>전화 추후 공지 · pm@snubusiness.com</p></div>
         <div><h4>About</h4><ul><li><a href="/about/#greeting">회장 인사말</a></li><li><a href="/about/#history">연혁</a></li><li><a href="/about/#bylaws">회칙</a></li><li><a href="/about/#officers">임원 · 조직</a></li><li><a href="/about/#office">사무국 안내</a></li></ul></div>
-        <div><h4>Connect</h4><ul><li><a href="/news/">소식</a></li><li><a href="/events/">행사</a></li><li><a href="/members/#directory">동문 찾기</a></li><li><a href="/members/#mentoring">멘토링</a></li><li><a href="/media/#newsletter">동문회보</a></li></ul></div>
-        <div><h4>Support</h4><ul><li><a href="/giving/#dues">동문회비 납부</a></li><li><a href="/giving/#scholarship">장학사업</a></li><li><a href="/giving/#donate">기부 안내</a></li><li><a href="/media/#forms">서식 다운로드</a></li><li class="wb-link"><a href="/admin/">Workbench</a></li></ul></div>
+        <div><h4>Connect</h4><ul><li><a href="/news/">소식</a></li><li><a href="/events/">행사</a></li><li><a href="/members/#directory">동문 찾기</a></li><li><a href="/members/#mentoring">멘토링</a></li><li><a href="/media/#newsletter">동창회보</a></li></ul></div>
+        <div><h4>Support</h4><ul><li><a href="/giving/#dues">동창회비 납부</a></li><li><a href="/giving/#scholarship">장학사업</a></li><li><a href="/giving/#donate">기부 안내</a></li><li><a href="/media/#forms">서식 다운로드</a></li><li class="wb-link"><a href="/admin/">Workbench</a></li></ul></div>
       </div>
       <div class="legal"><div><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/email-policy/">이메일무단수집거부</a></div>
       <div>© ${new Date().getFullYear()} SNU Business School Alumni Association. All rights reserved.</div></div>

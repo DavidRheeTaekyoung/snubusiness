@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>의견 조사 | 서울대학교 경영대학 총동문회</title><meta name="robots" content="noindex">
+<title>의견 조사 | 서울대학교 경영대학 총동창회</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/main.css?v=20261020c"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -46,7 +46,7 @@ h2.sec{font-family:var(--serif);font-size:19px;color:var(--navy-800);margin:30px
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><div class="top"><div class="seal" data-seal></div><div class="org">서울대학교 경영대학 총동문회</div><h1>불러오는 중…</h1></div></div>
+<div class="wrap" id="app"><div class="top"><div class="seal" data-seal></div><div class="org">서울대학교 경영대학 총동창회</div><h1>불러오는 중…</h1></div></div>
 <script src="/assets/js/site.js?v=20261125a"></script>
 <script>
 (async () => {
@@ -55,7 +55,7 @@ h2.sec{font-family:var(--serif);font-size:19px;color:var(--navy-800);margin:30px
   const r = await fetch('/api/poll?id=' + encodeURIComponent(id), { cache: 'no-store' }); const P = await r.json().catch(() => ({}));
   if (!r.ok) { app.querySelector('h1').textContent = P.error || '투표를 열 수 없습니다'; return; }
   const B = P.body || {}, C = B.candidates || [], Q = B.questions || [], M = P.mine || {}, me = P.me || {};
-  document.title = P.title + ' | 서울대학교 경영대학 총동문회';
+  document.title = P.title + ' | 서울대학교 경영대학 총동창회';
   const nm = no => (C.find(c => c.no === no) || {}).name || no;
   const qHtml = q => q.type === 'text' ? `<div class="q"><label class="ql" for="${q.id}">${esc(q.label)} <span style="font-weight:400;font-size:13px;color:var(--ink-3)">(선택)</span></label><textarea id="${q.id}" name="${q.id}" placeholder="${esc(q.placeholder || '')}">${esc(M[q.id] || '')}</textarea></div>`
     : q.type === 'multi'
@@ -67,7 +67,7 @@ h2.sec{font-family:var(--serif);font-size:19px;color:var(--navy-800);margin:30px
       ${B.note ? `<div class="intro" style="margin:0 0 16px">${esc(B.note)}</div>` : ''}
       <button class="btn wide" type="submit" ${P.open ? '' : 'disabled'}>${P.mine ? '투표 바꾸기' : '투표하기'}</button>
       <div class="err" id="err"></div><div id="done"></div></form>`;
-  app.innerHTML = `<div class="top"><div class="seal" data-seal></div><div class="org">서울대학교 경영대학 총동문회</div><h1>${esc(P.title)}</h1>${B.subtitle ? `<div class="org" style="margin-top:6px">${esc(B.subtitle)}</div>` : ''}</div>
+  app.innerHTML = `<div class="top"><div class="seal" data-seal></div><div class="org">서울대학교 경영대학 총동창회</div><h1>${esc(P.title)}</h1>${B.subtitle ? `<div class="org" style="margin-top:6px">${esc(B.subtitle)}</div>` : ''}</div>
     ${P.open ? '' : '<div class="closed">투표를 마감했습니다.</div>'}
     ${B.intro ? `<div class="intro">${esc(B.intro)}</div>` : ''}
     ${C.map(c => `<div class="cand"><div class="hd"><span class="no">${esc(c.no)}</span><span class="nm">${esc(c.name)}</span></div><div class="ln">${esc(c.line)}</div><dl>

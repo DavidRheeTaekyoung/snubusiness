@@ -1,4 +1,4 @@
-# snubusiness.com — 서울대학교 경영대학 총동문회
+# snubusiness.com — 서울대학교 경영대학 총동창회
 
 정적 HTML/CSS/JS + Cloudflare Pages Functions + D1. 빌드 도구 없음.
 

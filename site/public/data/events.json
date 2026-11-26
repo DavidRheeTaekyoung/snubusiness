@@ -1,12 +1,12 @@
 {
   "_meta": {
-    "note": "실제 일정 (2026-09-09 작업대 주인 제공). 올해 송년회까지는 '서울대학교 경영대학 총동문회 준비모임' 기간. 정식 출범 2027-04-16.",
+    "note": "실제 일정 (2026-09-09 작업대 주인 제공). 올해 송년회까지는 '서울대학교 경영대학 총동창회 준비모임' 기간. 정식 출범 2027-04-16.",
     "updated": "2026-11-26"
   },
   "items": [
     {
       "id": 1,
-      "title": "총동문회 준비모임 조찬 회의",
+      "title": "총동창회 준비모임 조찬 회의",
       "title_en": "Preparatory Group Breakfast Meeting",
       "date": "2026-09-09",
       "time": "07:30",
@@ -43,7 +43,7 @@
       "kind": "송년회",
       "kind_en": "Year-end",
       "status": "done",
-      "desc": "준비모임 회원 200여 명에게 총동문회와 홈페이지를 공개합니다.",
+      "desc": "준비모임 회원 200여 명에게 총동창회와 홈페이지를 공개합니다.",
       "desc_en": "The association and this website are presented to about 200 preparatory members."
     },
     {
@@ -62,7 +62,7 @@
     },
     {
       "id": 5,
-      "title": "서울대학교 경영대학 총동문회 정식 출범 (창립총회)",
+      "title": "서울대학교 경영대학 총동창회 정식 출범 (창립총회)",
       "title_en": "Official Launch of the SNU Business School Alumni Association",
       "date": "2027-04-16",
       "time": "",
@@ -71,7 +71,7 @@
       "kind": "총회",
       "kind_en": "Assembly",
       "status": "plan",
-      "desc": "창립총회에서 회칙과 임원을 확정하고 총동문회가 정식 출범합니다.",
+      "desc": "창립총회에서 회칙과 임원을 확정하고 총동창회가 정식 출범합니다.",
       "desc_en": "The founding assembly adopts the bylaws, confirms officers and formally launches the association."
     },
     {

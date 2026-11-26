@@ -1,6 +1,6 @@
 ## 0. 리서치 개요
 
-**목적** — 서울대학교 경영대학 총동문회 홈페이지(snubusiness.com)를 설계하기 위해, (1) 기존 서울대 상과대학 총동창회 홈페이지(sangdae.com)를 분석하고, (2) 세계 주요 비즈니스스쿨의 동문 사이트를 비교하여, (3) 우리 사이트의 정보구조·기능·디자인 원칙을 도출한다.
+**목적** — 서울대학교 경영대학 총동창회 홈페이지(snubusiness.com)를 설계하기 위해, (1) 기존 서울대 상과대학 총동창회 홈페이지(sangdae.com)를 분석하고, (2) 세계 주요 비즈니스스쿨의 동문 사이트를 비교하여, (3) 우리 사이트의 정보구조·기능·디자인 원칙을 도출한다.
 
 **조사 일자** — 2026-09-04
 **조사 방법** — 각 사이트 실제 접속 및 화면 확인, 메뉴 구조 추출, 핵심 기능·서비스·톤앤매너 비교
@@ -65,8 +65,8 @@
 
 ### 1.6 모교(cba.snu.ac.kr) 브랜드 관찰
 - 브랜드명 "SNU Business School / SNUbiz". 네이비 계열 주조색, 절제된 레이아웃.
-- 경영대학 사이트에는 총동문회 링크가 없음 → 신규 사이트 오픈 시 모교 사이트에 상호 링크 요청 필요 (TODO).
-- 상과대학 총동창회 가입 안내 공지가 경영대학 공지에 게시되어 있음 → 두 동문회의 관계(포함/병립)를 소개 페이지에서 명확히 설명할 것.
+- 경영대학 사이트에는 총동창회 링크가 없음 → 신규 사이트 오픈 시 모교 사이트에 상호 링크 요청 필요 (TODO).
+- 상과대학 총동창회 가입 안내 공지가 경영대학 공지에 게시되어 있음 → 두 동창회의 관계(포함/병립)를 소개 페이지에서 명확히 설명할 것.
 
 ---
 
@@ -81,7 +81,7 @@
 | **Wharton** | Connect · Attend · Resources · Give · Contact | MyPenn 디렉터리, Wharton Clubs/Circles, GOLD(신규 졸업생), Global Forum, 웨비나 아카이브, Wharton Magazine, Lifelong Learning |
 | **Chicago Booth** | Connect · Engage · Events · Giving · Stories · Get Involved · Lifelong Learning · Career Services · Resources & Benefits · Awards | "Lifelong Connections. Limitless Opportunities. Global Impact.", Booth Connect(지역·산업·기수·관심별 네트워킹), 6만+ 동문 120개국 통계 |
 | **LBS** | Alumni Community · Career · Lifelong Learning · Events · Giving | MyLBS 플랫폼, 58,000명 160개국 통계, Alumni Council, Forever Learning, Discovery Circles, 영상 히어로 |
-| **INSEAD** | Community · Career · Lifelong Learning · Events & Reunions · Giving | "It's when you finish that it begins", 73,500명 174개 국적, 49개 국가별 동문회, 봉사자 4,938명 통계, Learning Hub |
+| **INSEAD** | Community · Career · Lifelong Learning · Events & Reunions · Giving | "It's when you finish that it begins", 73,500명 174개 국적, 49개 국가별 동창회, 봉사자 4,938명 통계, Learning Hub |
 | **MIT Sloan** | Alumni Stories(주제별) · Events · Giving · Podcast | 스토리텔링 중심(리더십·기업가정신·기후 등 주제 분류), 팟캐스트 "Sloanies Talking with Sloanies", Year in Review |
 
 ### 2.2 공통 패턴 (모든 상위 스쿨이 갖춘 것)
@@ -108,7 +108,7 @@
 ## 3. 시사점과 설계 원칙
 
 ### 3.1 우리 사이트가 취할 포지션
-> "서울대 경영대 동문의 품격을 보여주는, 세계 수준 비즈니스스쿨 동문회의 디지털 사랑방"
+> "서울대 경영대 동문의 품격을 보여주는, 세계 수준 비즈니스스쿨 동창회의 디지털 사랑방"
 
 - 기존 상대 홈페이지의 **정례 행사·경조사·회비·회칙** 등 국내 동창회 운영 관행은 그대로 계승한다.
 - 해외 스쿨의 **디렉터리·커뮤니티·커리어·기부 예우·스토리** 서비스 모델을 단계적으로 도입한다.
@@ -117,12 +117,12 @@
 ### 3.2 정보구조 (IA) 결정
 | 1차 메뉴 | 2차 | 근거 |
 |---|---|---|
-| 동문회 소개 | 회장 인사말 · 비전/사업 · 연혁 · 회칙 · 임원/조직 · 사무국 | sangdae.com 계승 |
-| 소식 | 공지사항 · 동문회 소식 · 동문 경조사 · 언론 속 동문 | sangdae.com + MIT Sloan Stories |
+| 동창회 소개 | 회장 인사말 · 비전/사업 · 연혁 · 회칙 · 임원/조직 · 사무국 | sangdae.com 계승 |
+| 소식 | 공지사항 · 동창회 소식 · 동문 경조사 · 언론 속 동문 | sangdae.com + MIT Sloan Stories |
 | 행사 | 행사 일정 · 정기총회/신년하례회 · 홈커밍데이 · 산행/골프/바둑 | Reunion 브랜드화(홈커밍) |
-| 동문 | 동문 찾기 · 기별 동문회 · 동문 기업 · 동문 이야기 · 멘토링 | Directory / Community / Stories / Volunteer |
+| 동문 | 동문 찾기 · 기별 동창회 · 동문 기업 · 동문 이야기 · 멘토링 | Directory / Community / Stories / Volunteer |
 | 장학 · 기부 | 장학사업 · 회비 납부 · 기부 안내 · 기부자 예우 · 재정 보고 | Giving + Impact/Transparency |
-| 자료실 | 동문회보 · 갤러리 · 동문 명부 · 서식 | sangdae.com 계승 |
+| 자료실 | 동창회보 · 갤러리 · 동문 명부 · 서식 | sangdae.com 계승 |
 | (유틸) | 로그인 · 동문 찾기 · Workbench | |
 
 ### 3.3 기능 우선순위

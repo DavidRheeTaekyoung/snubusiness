@@ -102,7 +102,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  L["로컬 작업대<br/>OneDrive/경영대총동문회/site"] -->|git push main| G["GitHub"]
+  L["로컬 작업대<br/>OneDrive/경영대총동창회/site"] -->|git push main| G["GitHub"]
   G -->|webhook| CFB["Cloudflare Pages Build<br/>빌드 없음 · /public 그대로"]
   CFB --> PR["프로덕션<br/>snubusiness.com"]
   G -->|PR 브랜치| PV["프리뷰 URL<br/>*.snubusiness.pages.dev"]
