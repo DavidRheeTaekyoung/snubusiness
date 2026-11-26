@@ -5,6 +5,18 @@
   },
   "items": [
     {
+      "id": 8,
+      "cat": "공지",
+      "cat_en": "Notice",
+      "type": "notice",
+      "title": "기부금 계좌 안내 — SC제일은행 325-20-347122",
+      "title_en": "Donation account — SC First Bank 325-20-347122",
+      "date": "2026-11-26",
+      "pinned": true,
+      "body": "총동창회 준비모임 기금계좌로 기부금을 받습니다.\n\nSC제일은행 325-20-347122\n예금주: 서울대학교 경영대 동창회 준비위원\n\n입금하실 때 \"이름/학번\"을 적어 주십시오.",
+      "body_en": "Donations are received at the preparatory fund account: SC First Bank 325-20-347122 (holder: SNU Business School Alumni Association Preparatory Committee). Please include your name and class year."
+    },
+    {
       "id": 1,
       "cat": "공지",
       "cat_en": "Notice",
