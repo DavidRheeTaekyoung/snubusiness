@@ -81,10 +81,11 @@
 <section class="section">
   <div class="container">
     <div class="section-head reveal">
-      <div><span class="eyebrow">Upcoming</span><h2>다가오는 행사</h2></div>
+      <div><span class="eyebrow">2027 Schedule</span><h2>2027년 일정</h2></div>
       <a class="link-more" href="/events/">행사 일정 전체</a>
     </div>
-    <div class="grid c3" id="home-events"></div>
+    <div class="grid c4" id="home-events"></div>
+    <p class="muted" style="margin-top:22px;font-size:14px">총동창회 준비모임 기금계좌 · SC제일은행 325-20-347122 (예금주: 서울대학교 경영대 동창회 준비위원)</p>
   </div>
 </section>
 
@@ -153,14 +154,15 @@
     document.getElementById('home-news').innerHTML = news.map(row).join('');
     const e = await json('/data/events.json');
     const today = new Date().toISOString().slice(0,10);
-    const up = e.items.filter(i => i.date >= today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
-    document.getElementById('home-events').innerHTML = up.map((i,k) => `
-      <a class="card reveal in ${k===0?'dark':''}" href="/events/#calendar">
+    const up = e.items.filter(i => i.date >= today && i.date.startsWith('2027')).sort((a,b)=>a.date.localeCompare(b.date));
+    const DOW = '일월화수목금토';
+    document.getElementById('home-events').innerHTML = up.map(i => { const big = i.kind === '총회'; return `
+      <a class="card reveal in ${big?'dark':''}" href="/events/#calendar">
         <span class="tag">${esc(t(i,'kind'))}</span>
-        <div class="en" style="font-size:34px;line-height:1;color:${k===0?'#DCC392':'#B8952E'};margin-bottom:10px">${i.date.slice(5,7)}.${i.date.slice(8,10)}</div>
-        <h3>${esc(t(i,'title'))}</h3><p>${esc(t(i,'desc'))}</p>
-        <div class="meta"><span>${i.time} · ${esc(t(i,'place'))}</span><span>${i.status==='open'?'신청 접수중':'준비중'}</span></div>
-      </a>`).join('');
+        <div class="en" style="font-size:30px;line-height:1;color:${big?'#DCC392':'#B8952E'};margin-bottom:10px">${i.date.slice(5,7)}.${i.date.slice(8,10)} <span style="font-size:15px">(${DOW[new Date(i.date+'T00:00:00').getDay()]})</span></div>
+        <h3>${esc(t(i,'title'))}</h3>
+        <div class="meta"><span>${i.time ? i.time + ' · ' : ''}${esc(t(i,'place'))}</span></div>
+      </a>`; }).join('');
     const c = await json('/data/companies.json');
     document.getElementById('home-companies').innerHTML = c.items.slice(0,6).map(i => `
       <a class="card reveal in" href="${i.url}" style="padding:22px 26px;display:flex;justify-content:space-between;align-items:center">
