@@ -136,7 +136,7 @@ html,body{height:100%;background:#0B1730;color:var(--ink);font-family:'Noto Sans
   // ---- 장부에서 계산 ----
   const nm = e => (e.counterparty || String(e.item || '').replace(/\s*-\s*기부.*$/, '')).trim();
   const E = F.entries.filter(e => !e.planned);
-  const inPeriod = e => e.no > D.start_after && e.date <= D.asof;
+  const inPeriod = e => e.no > D.start_after && e.date <= D.asof && (!D.end_no || e.no <= D.end_no);
   const sgn = e => e.type === 'income' ? e.amount : -e.amount;
   const open = D.carry + E.filter(e => e.no <= D.start_after).reduce((s, e) => s + sgn(e), 0);
   const cur = E.filter(inPeriod);
@@ -151,7 +151,7 @@ html,body{height:100%;background:#0B1730;color:var(--ink);font-family:'Noto Sans
   groups.sort((a, b) => b.amt - a.amt);
   const incRows = Object.entries(inc).filter(([, v]) => v).sort((a, b) => b[1] - a[1]).map(([c, v]) => [D.income_labels[c] || c, v]);
   const isDon = e => e.type === 'income' && e.category === '기부금';
-  const cum = {}; for (const e of E.filter(e => isDon(e) && e.date <= D.asof)) cum[nm(e)] = (cum[nm(e)] || 0) + e.amount;
+  const cum = {}; for (const e of E.filter(e => isDon(e) && e.date <= D.asof && (!D.end_no || e.no <= D.end_no))) cum[nm(e)] = (cum[nm(e)] || 0) + e.amount;
   for (const [k, v] of Object.entries(D.adjust || {})) cum[k] = (cum[k] || 0) + v;
   const yr = {}; for (const e of cur.filter(isDon)) yr[nm(e)] = (yr[nm(e)] || 0) + e.amount;
   const CUM = Object.values(cum).reduce((a, b) => a + b, 0), NP = Object.keys(cum).length;
