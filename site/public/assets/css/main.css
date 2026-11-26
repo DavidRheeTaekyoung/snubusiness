@@ -340,3 +340,6 @@ html,body{overflow-x:hidden;max-width:100%}
   .stat .num{font-size:26px}
 }
 @media (max-width:360px){.brand .name .ko{font-size:12.5px}}
+.acct{background:var(--paper);border:1px solid var(--gold-300);padding:28px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.acct .no{font-family:var(--display);font-size:26px;letter-spacing:.06em;color:var(--navy-800)}
+@media (max-width:640px){.acct{padding:20px}.acct .no{font-size:21px}}
