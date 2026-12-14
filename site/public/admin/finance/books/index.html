@@ -191,7 +191,17 @@
   const cuts = () => Object.fromEntries(String(B.meta.fy_cuts || '').split(/[\n,]+/).map(x => x.trim().split('=').map(v => v.trim())).filter(x => /^\d{4}$/.test(x[0]) && x[1]));
   const cutOf = y => { const v = cuts()[y]; if (!v) return null; if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return { date: v }; const e = L.find(x => x.no === v); return e ? { date: e.date, no: v } : null; };
   const upTo = (c, date, no, led) => date < c.date || (date === c.date && (!c.no || (led && String(no) <= c.no)));
+  // 전체 기간: 첫 기록부터 오늘(또는 마지막 기록)까지. 기초잔액 분개(kind 'opening')만 기초로 잡고, 나머지는 모두 기간 안 거래
+  const today = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4); return d.toISOString().slice(0, 10); };
+  function periodAll() {
+    const ds = L.filter(e => !e.planned).map(e => e.date).concat(B.journal.map(j => j.date)).sort(), t = today();
+    const P = { all: true, s: ds[0] || t, e: ds.length && ds[ds.length - 1] > t ? ds[ds.length - 1] : t };
+    P.before = (date, no, led, kind) => kind === 'opening';
+    P.has = (date, no, led, kind) => kind !== 'opening';
+    return P;
+  }
   function period(y) {
+    if (y === 'all') return periodAll();
     const P = calPeriod(y), a = cutOf(String(Number(y) - 1)), b = cutOf(String(y));
     if (a) { P.s = a.no ? a.date : new Date(Date.parse(a.date) + 864e5).toISOString().slice(0, 10); if (a.no) P.note = `분개 ${a.no} 다음부터`; }
     if (b) { P.e = b.date; if (b.no) P.note = (P.note ? P.note + ' · ' : '') + `분개 ${b.no}까지`; }
@@ -207,21 +217,22 @@
     let carry = 0; // 이전 기간 수익-비용 → 순자산 이월
     for (const j of all) for (const l of j.lines) {
       const k = (C[l.code] || {}).kind;
-      if (P.before(j.date, j.no, j.refKind === 'ledger')) { if (k === 'revenue' || k === 'expense') carry += (l.cr - l.dr); else A(l.code).open += (l.dr - l.cr); }
-      else if (P.has(j.date, j.no, j.refKind === 'ledger')) { A(l.code).dr += l.dr; A(l.code).cr += l.cr; }
+      if (P.before(j.date, j.no, j.refKind === 'ledger', j.kind)) { if (k === 'revenue' || k === 'expense') carry += (l.cr - l.dr); else A(l.code).open += (l.dr - l.cr); }
+      else if (P.has(j.date, j.no, j.refKind === 'ledger', j.kind)) { A(l.code).dr += l.dr; A(l.code).cr += l.cr; }
     }
     A('301').open += -carry; // 순자산은 대변잔액(음수)으로 보관
     const bal = code => { const x = acc[code] || { open: 0, dr: 0, cr: 0 }; return x.open + x.dr - x.cr; }; // 차변 기준
     const sumKind = k => B.coa.filter(c => c.kind === k).reduce((s, c) => s + bal(c.code), 0);
     const rev = -sumKind('revenue'), exp = sumKind('expense'), ops = rev - exp;
     const asset = sumKind('asset'), liab = -sumKind('liability'), netOpen = -sumKind('net'), net = netOpen + ops;
-    return { P, all, acc, bal, rev, exp, ops, asset, liab, netOpen, net, inPeriod: all.filter(j => P.has(j.date, j.no, j.refKind === 'ledger')) };
+    return { P, all, acc, bal, rev, exp, ops, asset, liab, netOpen, net, inPeriod: all.filter(j => P.has(j.date, j.no, j.refKind === 'ledger', j.kind)) };
   }
 
   function render() {
-    const yrs = [...new Set(L.map(e => e.date.slice(0, 4)).concat(B.journal.map(j => j.date.slice(0, 4))))]; if (!yrs.includes(year)) yrs.push(year); yrs.sort();
-    q('#years').innerHTML = yrs.map(y => `<button class="pill ${y === year ? 'on' : ''}" data-y="${y}">${y}</button>`).join('');
-    const R = compute(), C = coaBy(); const pl = `${R.P.s.replace(/-/g, '.')} ~ ${R.P.e.replace(/-/g, '.')}` + (R.P.note ? ` (${R.P.note})` : '');
+    const yrs = [...new Set(L.map(e => e.date.slice(0, 4)).concat(B.journal.map(j => j.date.slice(0, 4))))]; if (year !== 'all' && !yrs.includes(year)) yrs.push(year); yrs.sort();
+    q('#years').innerHTML = yrs.map(y => `<button class="pill ${y === year ? 'on' : ''}" data-y="${y}">${y}</button>`).join('') + `<button class="pill ${year === 'all' ? 'on' : ''}" data-y="all">전체 (${yrs[0] || ''}~)</button>`;
+    const R = compute(), C = coaBy(); const pl = (R.P.all ? '전체 기간 ' : '') + `${R.P.s.replace(/-/g, '.')} ~ ${R.P.e.replace(/-/g, '.')}` + (R.P.note ? ` (${R.P.note})` : '');
+    const opsLab = R.P.all ? '누적 운영성과' : '당기 운영성과';
     q('#k-asset').textContent = won(R.asset); q('#k-liab').textContent = won(R.liab); q('#k-net').textContent = won(R.net); q('#k-ops').textContent = won(R.ops);
     const diff = Math.round(R.asset - R.liab - R.net);
     q('#balance-check').innerHTML = diff === 0 ? '<span class="chk ok">대차 일치 — 자산 = 부채 + 순자산</span>' : `<span class="chk bad">대차 불일치 ${won(diff)} — 수동 분개를 확인하세요</span>`;
@@ -240,7 +251,7 @@
     const bsHtml = `<thead><tr><th>과목</th><th class="amt">금액</th></tr></thead><tbody>
       <tr class="sec"><td>Ⅰ. 자산</td><td></td></tr>${list('asset', 1).map(([c, v]) => line(c, v)).join('') || '<tr class="sub"><td class="muted">—</td><td></td></tr>'}<tr class="tot"><td>자산 총계</td><td class="amt">${won(R.asset)}</td></tr>
       <tr class="sec"><td>Ⅱ. 부채</td><td></td></tr>${list('liability', -1).map(([c, v]) => line(c, v)).join('') || '<tr class="sub"><td class="muted">—</td><td></td></tr>'}<tr class="tot"><td>부채 총계</td><td class="amt">${won(R.liab)}</td></tr>
-      <tr class="sec"><td>Ⅲ. 순자산</td><td></td></tr><tr class="sub"><td>기초 순자산</td><td class="amt">${won(R.netOpen)}</td></tr><tr class="sub"><td>당기 운영성과</td><td class="amt">${won(R.ops)}</td></tr><tr class="tot"><td>순자산 총계</td><td class="amt">${won(R.net)}</td></tr>
+      <tr class="sec"><td>Ⅲ. 순자산</td><td></td></tr><tr class="sub"><td>기초 순자산</td><td class="amt">${won(R.netOpen)}</td></tr><tr class="sub"><td>${opsLab}</td><td class="amt">${won(R.ops)}</td></tr><tr class="tot"><td>순자산 총계</td><td class="amt">${won(R.net)}</td></tr>
       <tr class="grand"><td>부채와 순자산 총계</td><td class="amt">${won(R.liab + R.net)}</td></tr></tbody>`;
     q('#bs').innerHTML = bsHtml;
 
@@ -248,7 +259,7 @@
     const isHtml = `<thead><tr><th>과목</th><th class="amt">금액</th></tr></thead><tbody>
       <tr class="sec"><td>Ⅰ. 수익</td><td></td></tr>${list('revenue', -1).map(([c, v]) => line(c, v)).join('') || '<tr class="sub"><td class="muted">—</td><td></td></tr>'}<tr class="tot"><td>수익 합계</td><td class="amt">${won(R.rev)}</td></tr>
       <tr class="sec"><td>Ⅱ. 비용</td><td></td></tr>${list('expense', 1).map(([c, v]) => line(c, v)).join('') || '<tr class="sub"><td class="muted">—</td><td></td></tr>'}<tr class="tot"><td>비용 합계</td><td class="amt">${won(R.exp)}</td></tr>
-      <tr class="grand"><td>Ⅲ. 당기 운영성과 (수익 − 비용)</td><td class="amt">${won(R.ops)}</td></tr></tbody>`;
+      <tr class="grand"><td>Ⅲ. ${opsLab} (수익 − 비용)</td><td class="amt">${won(R.ops)}</td></tr></tbody>`;
     q('#is').innerHTML = isHtml;
 
     // 계정별 원장
@@ -257,7 +268,7 @@
     const code = sel.value, ck = (C[code] || {}).kind, dnat = ['asset', 'expense'].includes(ck);
     let run = (R.acc[code] || {}).open || 0; if (ck === 'revenue' || ck === 'expense') run = 0;
     const glRows = R.inPeriod.flatMap(j => j.lines.filter(l => l.code === code).map(l => { run += l.dr - l.cr; return `<tr><td class="code" style="white-space:nowrap">${esc(j.no || '')}</td><td class="date">${ymd(j.date)}</td><td>${esc(j.memo)}</td><td class="amt">${won(l.dr)}</td><td class="amt">${won(l.cr)}</td><td class="amt"><b>${won(dnat ? run : -run)}</b></td></tr>`; })).join('');
-    q('#gl').innerHTML = `<thead><tr><th>번호</th><th>일자</th><th>적요</th><th class="amt">차변</th><th class="amt">대변</th><th class="amt">잔액</th></tr></thead><tbody><tr class="sec"><td></td><td>${R.P.s}</td><td>전기이월</td><td></td><td></td><td class="amt">${won(dnat ? ((R.acc[code] || {}).open || 0) : -((R.acc[code] || {}).open || 0))}</td></tr>${glRows || '<tr><td colspan="6" class="muted">이 기간에 이 계정의 거래가 없습니다.</td></tr>'}</tbody>`;
+    q('#gl').innerHTML = `<thead><tr><th>번호</th><th>일자</th><th>적요</th><th class="amt">차변</th><th class="amt">대변</th><th class="amt">잔액</th></tr></thead><tbody><tr class="sec"><td></td><td>${R.P.s}</td><td>${R.P.all ? '기초잔액' : '전기이월'}</td><td></td><td></td><td class="amt">${won(dnat ? ((R.acc[code] || {}).open || 0) : -((R.acc[code] || {}).open || 0))}</td></tr>${glRows || '<tr><td colspan="6" class="muted">이 기간에 이 계정의 거래가 없습니다.</td></tr>'}</tbody>`;
 
     // 분개장 — 번호 · 증빙 배지(호버/탭으로 미리보기)
     const nm = c => (C[c] ? c + ' ' + C[c].name : c);
@@ -278,7 +289,7 @@
     // 결산서
     q('#m-org').value = B.meta.org || '서울대학교 경영대학 총동창회'; q('#m-preparer').value = B.meta.preparer || ''; q('#m-auditor').value = B.meta.auditor || ''; q('#m-cuts').value = B.meta.fy_cuts || ''; q('#m-notes').value = B.meta.notes || DEFAULT_NOTES;
     const org = esc(B.meta.org || '서울대학교 경영대학 총동창회');
-    q('#report').innerHTML = `<div class="page"><div class="cover"><div class="en">Annual Financial Statements</div><h1>${org}<br>${year} 회계연도 결산서</h1><div class="p">회계기간 ${pl}</div></div>
+    q('#report').innerHTML = `<div class="page"><div class="cover"><div class="en">${R.P.all ? 'Financial Statements — All Periods' : 'Annual Financial Statements'}</div><h1>${org}<br>${R.P.all ? `전체 기간 결산서 (${R.P.s.slice(0, 4)}~${R.P.e.slice(0, 4)})` : year + ' 회계연도 결산서'}</h1><div class="p">회계기간 ${pl}</div></div>
       <h2>1. 재무상태표</h2><div class="unit">${R.P.e.replace(/-/g, '.')} 현재 · (단위: 원)</div><table class="fs">${bsHtml}</table>
       <h2>2. 운영성과표</h2><div class="unit">${pl} · (단위: 원)</div><table class="fs">${isHtml}</table></div>
       <div class="page"><h2>3. 합계잔액시산표</h2><div class="unit">${pl} · (단위: 원)</div><table class="fs">${q('#tb').innerHTML}</table>

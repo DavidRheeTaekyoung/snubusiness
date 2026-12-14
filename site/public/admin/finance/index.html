@@ -160,10 +160,10 @@
   const accOpts = (type, val) => { const kind = type === 'income' ? 'revenue' : 'expense'; return coa.filter(c => c.active && c.code !== '101' && c.code !== '102' && c.kind !== 'net').sort((a, b) => (a.kind === kind ? 0 : 1) - (b.kind === kind ? 0 : 1) || a.code.localeCompare(b.code)).map(c => `<option value="${c.code}" ${c.code === (val || '') ? 'selected' : ''}>${c.code} ${esc(c.name)}</option>`).join(''); };
 
   function render() {
-    const yrs = [...new Set(all.map(e => e.date.slice(0, 4)))].sort(); if (!yrs.includes(year)) yrs.push(year); yrs.sort();
-    q('#years').innerHTML = yrs.map(y => `<button class="pill ${y === year ? 'on' : ''}" data-y="${y}">${y}</button>`).join('');
+    const yrs = [...new Set(all.map(e => e.date.slice(0, 4)))].sort(); if (year !== 'all' && !yrs.includes(year)) yrs.push(year); yrs.sort();
+    q('#years').innerHTML = yrs.map(y => `<button class="pill ${y === year ? 'on' : ''}" data-y="${y}">${y}</button>`).join('') + `<button class="pill ${year === 'all' ? 'on' : ''}" data-y="all">전체 (${yrs[0] || ''}~)</button>`;
     q('#csv').href = '/api/finance?export=csv&year=' + year;
-    const yrows = all.filter(e => e.date.startsWith(year)); const plan = yrows.filter(e => e.planned); const rows = yrows.filter(e => !e.planned);
+    const yrows = year === 'all' ? all.slice() : all.filter(e => e.date.startsWith(year)); const plan = yrows.filter(e => e.planned); const rows = yrows.filter(e => !e.planned);
     const sum = (list, t) => list.filter(e => e.type === t).reduce((a, e) => a + e.amount, 0);
     const inc = sum(rows, 'income'), out = sum(rows, 'expense'), pin = sum(plan, 'income'), pout = sum(plan, 'expense');
     q('#k-in').textContent = won(inc); q('#k-out').textContent = won(out); q('#k-bal').textContent = won(inc - out); q('#k-n').textContent = won(inc - out + pin - pout);
@@ -189,7 +189,7 @@
     const no = r.rows && r.rows[0] ? r.rows[0].no : ''; const line = `저장됨 ${no} — 분개: ${jtxt(body)}`;
     toast(line); const el = q(type === 'income' ? '#last-in' : '#last-out'); el.innerHTML = `<b>${esc(no)}</b> ${esc(body.item)} ${won(Number(String(body.amount).replace(/[^0-9]/g, '')))} · 분개: ${esc(jtxt(body))}`; el.style.display = 'block';
     form.querySelectorAll('[data-f]').forEach(i => { if (i.dataset.f === 'date' || i.dataset.f === 'method') return; if (i.type === 'checkbox') i.checked = false; else i.value = ''; });
-    form.querySelector('[data-f=item]').focus(); if (year !== body.date.slice(0, 4)) year = body.date.slice(0, 4); await load();
+    form.querySelector('[data-f=item]').focus(); if (year !== 'all' && year !== body.date.slice(0, 4)) year = body.date.slice(0, 4); await load();
   }
   q('#f-in').addEventListener('submit', async e => { e.preventDefault(); try { await submitForm(e.target, 'income'); } catch (err) { toast('실패: ' + err.message); } });
   q('#f-out').addEventListener('submit', async e => { e.preventDefault(); try { await submitForm(e.target, 'expense'); } catch (err) { toast('실패: ' + err.message); } });
